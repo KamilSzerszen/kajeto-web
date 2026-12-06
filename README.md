@@ -1,5 +1,9 @@
 # Kajeto web
 
+[![CI](https://github.com/KamilSzerszen/kajeto-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KamilSzerszen/kajeto-web/actions/workflows/ci.yml)
+
+Backend and architecture decisions: [kajeto-backend](https://github.com/KamilSzerszen/kajeto-backend).
+
 A thin mobile web client (PWA) for [Kajeto](https://github.com/KamilSzerszen/kajeto-backend), an app for tradespeople: log in, add a client and a job, record payments, see what is **still owed** ("Do odebrania") and keep a shopping list. The UI is in Polish, the code in English.
 
 The app is built for a phone-width screen (360–430 px); on a desktop it is the same column, centred. No offline mode yet (a separate stage).
