@@ -1,0 +1,1813 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "jobs-service API",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081",
+      "description": "Generated server url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Payments",
+      "description": "Payments for the jobs of the logged-in tradesperson. Others' data answers 404."
+    },
+    {
+      "name": "Jobs",
+      "description": "Jobs of the logged-in tradesperson. Other people's jobs answer 404."
+    },
+    {
+      "name": "Shopping lists",
+      "description": "Shopping items of the logged-in tradesperson. Others' data answers 404."
+    },
+    {
+      "name": "Clients",
+      "description": "Clients of the logged-in tradesperson. Other people's clients answer 404."
+    }
+  ],
+  "paths": {
+    "/api/v1/shopping-items/{id}": {
+      "get": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Get one item",
+        "description": "404 if it does not exist or is not yours.",
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingItemResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Replace an item",
+        "description": "All editable fields (not \"bought\"). 409 if the version is not the current one; the job, if given, must be yours.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShoppingItemUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingItemResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Delete an item",
+        "description": "Soft delete; 404 if it is not yours.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Tick an item off",
+        "description": "{\"bought\": true|false, \"version\": n}. 409 if the version is stale.",
+        "operationId": "setBought",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShoppingItemBoughtRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingItemResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/payments/{id}": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Get one payment",
+        "description": "404 if it does not exist or is not yours.",
+        "operationId": "get_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Replace a payment",
+        "description": "409 if the version is not the current one. The job cannot be changed.",
+        "operationId": "update_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Delete a payment",
+        "description": "Soft delete; 404 if it is not yours.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Get one job",
+        "description": "404 if it does not exist or is not yours.",
+        "operationId": "get_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Replace the editable fields of a job",
+        "description": "Send the version you last saw: 409 if the job changed meanwhile. The status is not changed here, use POST /{id}/status.",
+        "operationId": "update_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Delete a job",
+        "description": "Soft delete in any status; afterwards the job answers 404.",
+        "operationId": "delete_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/clients/{id}": {
+      "get": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Get one client",
+        "description": "404 if it does not exist or is not yours.",
+        "operationId": "get_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Replace a client",
+        "description": "Send the version you last saw. 409 if the client changed meanwhile.",
+        "operationId": "update_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Delete a client",
+        "description": "Soft delete; afterwards the client answers 404.",
+        "operationId": "delete_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/shopping-items": {
+      "get": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Everything not bought yet (the \"in the shop\" view)",
+        "description": "Over all jobs, items that are not ticked off. store keeps only that store (the whole name, any case). sort: store and name (default), createdAt, updatedAt, e.g. sort=name,desc. size is at most 100.",
+        "operationId": "searchOpen",
+        "parameters": [
+          {
+            "name": "store",
+            "in": "query",
+            "description": "Only items for this store",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Castorama"
+          },
+          {
+            "name": "pageable",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseShoppingItemResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "Add an item",
+        "description": "The jobId is optional; if given the job must be yours (404 otherwise). A new item is not bought. 409 if the optional id is already taken.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShoppingItemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShoppingItemResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "List and search jobs",
+        "description": "status filters by status. q matches a part of the job title or of the client's name. sort: createdAt (default, newest first), title, status, plannedStart, plannedEnd, updatedAt, e.g. sort=plannedStart,asc. size is at most 100.",
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Only jobs in this status",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PLANNED",
+                "IN_PROGRESS",
+                "DONE",
+                "CANCELLED"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Part of a job title or a client's name",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "bath"
+          },
+          {
+            "name": "pageable",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseJobResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Add a job",
+        "description": "The owner is the caller and the status starts as PLANNED. The client must be yours (404 otherwise). 409 if the optional id is already taken.",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{jobId}/payments": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "List the payments of a job",
+        "description": "Oldest first. 404 if the job does not exist or is not yours.",
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Add a payment to a job",
+        "description": "The job must be yours (404 otherwise). The date defaults to today and must not be in the future. 409 if the optional id is already taken.",
+        "operationId": "create_2",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaymentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}/status": {
+      "post": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Change the status of a job",
+        "description": "Only the allowed transitions work; any other gives 409.",
+        "operationId": "changeStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/clients": {
+      "get": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "List and search clients",
+        "description": "q matches a part of the name or of the phone number. sort: name (default), createdAt, updatedAt, e.g. sort=name,desc. size is at most 100.",
+        "operationId": "search_1",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Part of a name or a phone number",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "kowal"
+          },
+          {
+            "name": "pageable",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Pageable"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseClientResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Add a client",
+        "description": "The owner is the caller. 409 if the optional id is already taken.",
+        "operationId": "create_3",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/payments/summary": {
+      "get": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "To collect",
+        "description": "What is still owed on all jobs that are not cancelled (a job that owes nothing, or is overpaid, adds nothing), and by how many clients.",
+        "operationId": "summary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentSummaryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{jobId}/shopping-items": {
+      "get": {
+        "tags": [
+          "Shopping lists"
+        ],
+        "summary": "The shopping list of a job",
+        "description": "Items not bought yet first. 404 if the job does not exist or is not yours.",
+        "operationId": "listForJob",
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ShoppingItemResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/ping": {
+      "get": {
+        "tags": [
+          "Jobs"
+        ],
+        "summary": "Check the token",
+        "description": "Returns the subject of the token.",
+        "operationId": "ping",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PingResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer-jwt": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ShoppingItemUpdateRequest": {
+        "type": "object",
+        "description": "A full replacement of an item's editable fields",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response; a different current version gives 409",
+            "example": 0
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional; empty detaches the item from its job"
+          },
+          "name": {
+            "type": "string",
+            "example": "Tile adhesive",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "quantity": {
+            "type": "number",
+            "example": 5
+          },
+          "unit": {
+            "type": "string",
+            "example": "bags",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "store": {
+            "type": "string",
+            "example": "Castorama",
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      },
+      "ShoppingItemResponse": {
+        "type": "object",
+        "description": "A shopping item of the logged-in tradesperson",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The job the item is for, if any"
+          },
+          "name": {
+            "type": "string",
+            "example": "Tile adhesive"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 5
+          },
+          "unit": {
+            "type": "string",
+            "example": "bags"
+          },
+          "store": {
+            "type": "string",
+            "example": "Castorama"
+          },
+          "bought": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Send it back in PUT and PATCH",
+            "example": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PaymentUpdateRequest": {
+        "type": "object",
+        "description": "A full replacement of a payment's editable fields",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response; a different current version gives 409",
+            "example": 0
+          },
+          "amount": {
+            "type": "number",
+            "example": 1500
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date",
+            "description": "Empty = today (Poland); the future is rejected",
+            "example": "2026-12-05"
+          },
+          "kind": {
+            "type": "string",
+            "description": "A label only; empty = PAYMENT",
+            "enum": [
+              "ADVANCE",
+              "PAYMENT"
+            ],
+            "example": "PAYMENT"
+          },
+          "note": {
+            "type": "string",
+            "example": "Bank transfer",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "amount",
+          "version"
+        ]
+      },
+      "PaymentResponse": {
+        "type": "object",
+        "description": "A payment for a job of the logged-in tradesperson",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "example": 1500
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ADVANCE",
+              "PAYMENT"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Send it back in PUT",
+            "example": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "JobUpdateRequest": {
+        "type": "object",
+        "description": "A full replacement of a job's editable fields",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response; a different current version gives 409",
+            "example": 0
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of your own clients; someone else's client gives 404"
+          },
+          "title": {
+            "type": "string",
+            "example": "Bathroom renovation",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "address": {
+            "type": "string",
+            "description": "Empty = the client's address at this moment",
+            "example": "ul. Długa 5, Warszawa",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "plannedStart": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-10"
+          },
+          "plannedEnd": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-20"
+          },
+          "agreedPrice": {
+            "type": "number",
+            "description": "PLN, at most 2 decimal places; empty = 0.00",
+            "example": 6000
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Deposit in PLN; must not exceed the agreed price; empty = 0.00",
+            "example": 2000
+          },
+          "note": {
+            "type": "string",
+            "example": "Tiles chosen by the client",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "clientId",
+          "title",
+          "version"
+        ]
+      },
+      "JobResponse": {
+        "type": "object",
+        "description": "A job of the logged-in tradesperson",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientName": {
+            "type": "string",
+            "example": "Jan Kowalski"
+          },
+          "title": {
+            "type": "string",
+            "example": "Bathroom renovation"
+          },
+          "address": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "DONE",
+              "CANCELLED"
+            ]
+          },
+          "plannedStart": {
+            "type": "string",
+            "format": "date"
+          },
+          "plannedEnd": {
+            "type": "string",
+            "format": "date"
+          },
+          "agreedPrice": {
+            "type": "number",
+            "example": 6000
+          },
+          "deposit": {
+            "type": "number",
+            "example": 2000
+          },
+          "paidTotal": {
+            "type": "number",
+            "description": "Deposit plus all payments (a payment of kind ADVANCE counts as a payment)",
+            "example": 2000
+          },
+          "toPay": {
+            "type": "number",
+            "description": "Agreed price minus paidTotal; never negative (see overpaid)",
+            "example": 4000
+          },
+          "overpaid": {
+            "type": "number",
+            "description": "How much more than the price the client has paid; 0.00 if not",
+            "example": 0
+          },
+          "note": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Send it back in PUT and in the status change",
+            "example": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ClientUpdateRequest": {
+        "type": "object",
+        "description": "A full replacement of a client",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response; a different current version gives 409",
+            "example": 0
+          },
+          "name": {
+            "type": "string",
+            "example": "Jan Kowalski",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "phone": {
+            "type": "string",
+            "example": "+48600123456",
+            "minLength": 1,
+            "pattern": "^(\\+48)?\\d{9}$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "jan@example.com",
+            "maxLength": 254,
+            "minLength": 0
+          },
+          "address": {
+            "type": "string",
+            "example": "ul. Długa 5, Warszawa",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "note": {
+            "type": "string",
+            "example": "Prefers calls after 16:00",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name",
+          "phone",
+          "version"
+        ]
+      },
+      "ClientResponse": {
+        "type": "object",
+        "description": "A client of the logged-in tradesperson",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Jan Kowalski"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+48600123456"
+          },
+          "email": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Send it back in PUT; changes on every edit",
+            "example": 0
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ShoppingItemRequest": {
+        "type": "object",
+        "description": "A new shopping item",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional id generated by the app (offline use). The server generates one if missing; an id that is already taken gives 409.",
+            "example": "5b0e6f9a-2a0c-4d3e-9a38-8d9c5f6f2a42"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional; if given it must be one of your own jobs (404 otherwise)"
+          },
+          "name": {
+            "type": "string",
+            "example": "Tile adhesive",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Optional, greater than zero, up to 3 decimals",
+            "example": 5
+          },
+          "unit": {
+            "type": "string",
+            "example": "bags",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "store": {
+            "type": "string",
+            "description": "Plain text, e.g. a shop name",
+            "example": "Castorama",
+            "maxLength": 100,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "JobRequest": {
+        "type": "object",
+        "description": "A new job",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional id generated by the app (offline use). The server generates one if missing; an id that is already taken gives 409.",
+            "example": "0b6f8f2e-5a0c-4d3e-9a38-8d9c5f6f2a11"
+          },
+          "clientId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One of your own clients; someone else's client gives 404"
+          },
+          "title": {
+            "type": "string",
+            "example": "Bathroom renovation",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "address": {
+            "type": "string",
+            "description": "Where the work is done; empty = the client's address at this moment",
+            "example": "ul. Długa 5, Warszawa",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "plannedStart": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-10"
+          },
+          "plannedEnd": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-20"
+          },
+          "agreedPrice": {
+            "type": "number",
+            "description": "PLN, at most 2 decimal places; empty = 0.00",
+            "example": 6000
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Deposit in PLN, counts as a payment; must not exceed the agreed price; empty = 0.00",
+            "example": 2000
+          },
+          "note": {
+            "type": "string",
+            "example": "Tiles chosen by the client",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "clientId",
+          "title"
+        ]
+      },
+      "PaymentRequest": {
+        "type": "object",
+        "description": "A new payment for a job",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional id generated by the app (offline use). The server generates one if missing; an id that is already taken gives 409.",
+            "example": "7d1c2b4e-1a0c-4d3e-9a38-8d9c5f6f2a77"
+          },
+          "amount": {
+            "type": "number",
+            "description": "PLN, greater than zero, at most 2 decimal places",
+            "example": 1500
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date",
+            "description": "Empty = today (Poland); the future is rejected",
+            "example": "2026-12-05"
+          },
+          "kind": {
+            "type": "string",
+            "description": "A label only; empty = PAYMENT",
+            "enum": [
+              "ADVANCE",
+              "PAYMENT"
+            ],
+            "example": "PAYMENT"
+          },
+          "note": {
+            "type": "string",
+            "example": "Bank transfer",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "JobStatusRequest": {
+        "type": "object",
+        "description": "Move a job to another status",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "PLANNED -> IN_PROGRESS, CANCELLED; IN_PROGRESS -> DONE, CANCELLED, PLANNED; DONE -> IN_PROGRESS; CANCELLED -> PLANNED. Anything else gives 409.",
+            "enum": [
+              "PLANNED",
+              "IN_PROGRESS",
+              "DONE",
+              "CANCELLED"
+            ],
+            "example": "IN_PROGRESS"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response",
+            "example": 0
+          }
+        },
+        "required": [
+          "status",
+          "version"
+        ]
+      },
+      "ClientRequest": {
+        "type": "object",
+        "description": "A new client",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional id generated by the app (offline use). The server generates one if missing; an id that is already taken gives 409.",
+            "example": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+          },
+          "name": {
+            "type": "string",
+            "example": "Jan Kowalski",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "phone": {
+            "type": "string",
+            "description": "Polish number: 9 digits, optional +48; spaces and hyphens are removed",
+            "example": "600 123 456",
+            "minLength": 1,
+            "pattern": "^(\\+48)?\\d{9}$"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "jan@example.com",
+            "maxLength": 254,
+            "minLength": 0
+          },
+          "address": {
+            "type": "string",
+            "example": "ul. Długa 5, Warszawa",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "note": {
+            "type": "string",
+            "example": "Prefers calls after 16:00",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "name",
+          "phone"
+        ]
+      },
+      "ShoppingItemBoughtRequest": {
+        "type": "object",
+        "description": "Tick an item off (or put it back)",
+        "properties": {
+          "bought": {
+            "type": "boolean",
+            "example": true
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Version from the last response",
+            "example": 0
+          }
+        },
+        "required": [
+          "bought",
+          "version"
+        ]
+      },
+      "Pageable": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PageResponseShoppingItemResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShoppingItemResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PaymentSummaryResponse": {
+        "type": "object",
+        "description": "The \"To collect\" tile of the home screen",
+        "properties": {
+          "toCollect": {
+            "type": "number",
+            "description": "Sum of toPay over jobs that are not cancelled and still owe something",
+            "example": 7250
+          },
+          "clientsCount": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many different clients owe it",
+            "example": 3
+          }
+        }
+      },
+      "PageResponseJobResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JobResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "PingResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          }
+        }
+      },
+      "PageResponseClientResponse": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClientResponse"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearer-jwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
