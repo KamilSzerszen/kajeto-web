@@ -1,27 +1,28 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { AuthProvider, RequireAuth, useAuth } from './auth/AuthProvider'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
+import { AuthProvider, RequireAuth } from './auth/AuthProvider'
 import { Callback } from './auth/Callback'
+import { JobPage } from './features/jobs/JobPage'
+import { NewJobPage } from './features/jobs/NewJobPage'
+import { StartPage } from './features/jobs/StartPage'
 import { queryClient, setGoHome } from './queryClient'
-import { Button, Toast } from './ui/kit'
-
-function Home() {
-  const { user, logout } = useAuth()
-  return (
-    <div className="shell">
-      <div className="screen">
-        <h1>Kajeto</h1>
-        <p>Zalogowano jako {user?.profile.preferred_username as string}.</p>
-        <Button onClick={() => void logout()}>Wyloguj</Button>
-      </div>
-      <Toast />
-    </div>
-  )
-}
+import { Layout } from './ui/Layout'
 
 const router = createBrowserRouter([
   { path: '/auth/callback', element: <Callback /> },
-  { path: '*', element: <RequireAuth><Home /></RequireAuth> },
+  {
+    element: (
+      <RequireAuth>
+        <Layout />
+      </RequireAuth>
+    ),
+    children: [
+      { index: true, element: <StartPage /> },
+      { path: 'nowe', element: <NewJobPage /> },
+      { path: 'zlecenie/:id', element: <JobPage /> },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
 ])
 setGoHome(() => void router.navigate('/', { replace: true }))
 
