@@ -1,0 +1,53 @@
+:root {
+  --bg: #f4f2ee;
+  --card: #ffffff;
+  --ink: #1b1f23;
+  --ink-2: #3d4349;
+  --muted: #5a6067;
+  --line: #e2ded6;
+  --chip: #e7e3db;
+  --accent: #c2410c;
+  --accent-soft: #ffedd5;
+  --accent-ink: #9a3412;
+  --ok: #166534;
+  --ok-soft: #dcfce7;
+  --danger: #b91c1c;
+  --radius: 16px;
+  --font-head: Archivo, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: #e9e6df;
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { margin: 0; font-family: var(--font-head); }
+
+/* The app is one phone-width column, centred on larger screens. */
+.shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  margin: 0 auto;
+  background: var(--bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.screen {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
