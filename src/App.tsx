@@ -5,6 +5,7 @@ import { Callback } from './auth/Callback'
 import { JobPage } from './features/jobs/JobPage'
 import { NewJobPage } from './features/jobs/NewJobPage'
 import { StartPage } from './features/jobs/StartPage'
+import { ShoppingPage } from './features/shopping/ShoppingPage'
 import { queryClient, setGoHome } from './queryClient'
 import { Layout } from './ui/Layout'
 
@@ -20,6 +21,7 @@ const router = createBrowserRouter([
       { index: true, element: <StartPage /> },
       { path: 'nowe', element: <NewJobPage /> },
       { path: 'zlecenie/:id', element: <JobPage /> },
+      { path: 'zakupy', element: <ShoppingPage /> },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
